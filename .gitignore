@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+*.db
+feed_service.db
+.env
+.vercel
