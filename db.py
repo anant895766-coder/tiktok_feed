@@ -29,7 +29,12 @@ SAMPLE_STREAMS: list[tuple[str, str, int, list[str]]] = [
 class FeedDatabase:
     def __init__(self, db_path: str | Path = "feed_service.db") -> None:
         self.db_path = str(db_path)
-        self.database_url = os.getenv("DATABASE_URL")
+        self.database_url = (
+            os.getenv("DATABASE_URL")
+            or os.getenv("POSTGRES_URL")
+            or os.getenv("PRISMA_DATABASE_URL")
+            or os.getenv("DATABASE_URL_POOLED")
+        )
         self._init_schema()
 
     def _connect_sqlite(self) -> sqlite3.Connection:
