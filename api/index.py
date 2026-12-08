@@ -31,6 +31,19 @@ class MergeRequest(BaseModel):
     abr_mode: str = "auto"
 
 
+@app.get("/")
+def root() -> dict[str, Any]:
+    return {
+        "service": "Short Video Feed Service",
+        "version": "0.1.0",
+        "endpoints": {
+            "GET /feed": "Get paginated video feed",
+            "POST /feed/merge": "Merge 2–3 videos into a new playlist",
+        },
+        "docs": "Add ?user_id=user_001&limit=5 to /feed",
+    }
+
+
 @app.get("/feed")
 def get_feed(
     user_id: str = "user_001",
