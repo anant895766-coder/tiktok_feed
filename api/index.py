@@ -128,12 +128,11 @@ function createVideoCard(item) {
       autoplay
       loop
       preload="auto"
-      crossOrigin="anonymous"
       poster=""
     ></video>
     <div class="video-error" id="err-${v.video_id}">
       <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z" fill="currentColor"/></svg>
-      <div>Video unavailable</div>
+      <div>Video unavailable</div><div id="err-detail-${v.video_id}" style="font-size:0.7rem;color:#888;margin-top:4px;"></div>
     </div>
     <div class="overlay">
       <div class="top-bar">
@@ -171,9 +170,11 @@ function createVideoCard(item) {
   const video = card.querySelector('video');
   const errorEl = card.querySelector('.video-error');
 
-  video.addEventListener('error', () => {
+  video.addEventListener('error', (e) => {
     errorEl.style.display = 'flex';
     video.style.display = 'none';
+    const detail = document.getElementById('err-detail-${v.video_id}');
+    if (detail) detail.textContent = 'Error code: ' + video.error.code + ' | ' + escapeHtml(pb.playback_url);
   });
 
   video.addEventListener('loadeddata', () => {
