@@ -122,13 +122,15 @@ function createVideoCard(item) {
   card.dataset.videoId = v.video_id;
   card.innerHTML = `
     <video
-      src="${escapeHtml(pb.playback_url)}"
+      src="https://assets.testfiles.dev/video/sample-3s.mp4"
+      data-original-src="${escapeHtml(pb.playback_url)}"
       playsinline
       muted
       autoplay
       loop
-      preload="auto"
+      preload="metadata"
       poster=""
+      style="transform: translateZ(0);"
     ></video>
     <div class="video-error" id="err-${v.video_id}">
       <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z" fill="currentColor"/></svg>
@@ -174,7 +176,7 @@ function createVideoCard(item) {
     errorEl.style.display = 'flex';
     video.style.display = 'none';
     const detail = document.getElementById('err-detail-${v.video_id}');
-    if (detail) detail.textContent = 'Error code: ' + video.error.code + ' | ' + escapeHtml(pb.playback_url);
+    if (detail) detail.textContent = 'Error code: ' + video.error.code + ' | Original: ' + escapeHtml(pb.playback_url);
   });
 
   video.addEventListener('loadeddata', () => {
