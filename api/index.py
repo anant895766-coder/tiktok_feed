@@ -304,7 +304,7 @@ def root() -> HTMLResponse:
 @app.get("/feed")
 def get_feed(
     user_id: str = "user_001",
-    limit: int = Query(default=5, ge=1, le=25),
+    limit: int = Query(default=10, ge=1, le=100),
     cursor: str | None = None,
     abr_mode: str = "auto",
     bandwidth_kbps: int | None = None,
