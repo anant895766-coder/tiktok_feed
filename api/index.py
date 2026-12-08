@@ -122,7 +122,7 @@ function createVideoCard(item) {
   card.dataset.videoId = v.video_id;
   card.innerHTML = `
     <video
-      src="https://assets.testfiles.dev/video/sample-3s.mp4"
+      src="https://lorem.space/sample-video/sample-10s-vertical-1080x1920.mp4"
       data-original-src="${escapeHtml(pb.playback_url)}"
       playsinline
       muted
