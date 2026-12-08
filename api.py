@@ -10,7 +10,7 @@ from db import FeedDatabase
 from feed_service import ShortVideoFeedService
 
 db = FeedDatabase("feed_service.db")
-db.seed_if_empty(target_video_count=25)
+db.seed_if_empty(target_video_count=50)
 service = ShortVideoFeedService(db)
 
 app = FastAPI(title="Short Video Feed Service", version="0.1.0")

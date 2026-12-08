@@ -10,19 +10,56 @@ from typing import Optional
 from models import MasterPlaylist, Playlist, TranscodeVideo, User, Video
 
 SAMPLE_STREAMS: list[tuple[str, str, int, list[str]]] = [
-    ("Big Buck Bunny", "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4", 60, ["animation", "comedy", "nature"]),
-    ("Elephant Dream", "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ElephantsDream.mp4", 65, ["scifi", "animation", "art"]),
-    ("For Bigger Blazes", "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4", 15, ["action", "fire", "promo"]),
-    ("For Bigger Escape", "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscape.mp4", 15, ["adventure", "travel", "outdoor"]),
-    ("For Bigger Fun", "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerFun.mp4", 60, ["comedy", "family", "fun"]),
-    ("For Bigger Joy", "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerJoy.mp4", 15, ["lifestyle", "joy", "vibes"]),
-    ("For Bigger Meltdowns", "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerMeltdowns.mp4", 15, ["drama", "comedy", "short"]),
-    ("Sintel", "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/Sintel.mp4", 88, ["fantasy", "animation", "dragon"]),
-    ("Subaru Outback On Street", "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/SubaruOutbackOnStreetAndDirt.mp4", 30, ["cars", "offroad", "driving"]),
-    ("Tears of Steel", "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/TearsOfSteel.mp4", 73, ["scifi", "vfx", "film"]),
-    ("Volkswagen GTI Review", "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/VolkswagenGTIReview.mp4", 45, ["cars", "review", "tech"]),
-    ("We Are Going On Bullrun", "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/WeAreGoingOnBullrun.mp4", 45, ["cars", "roadtrip", "adventure"]),
-    ("What Car Can You Get", "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/WhatCarCanYouGetForAGrand.mp4", 40, ["cars", "budget", "guide"]),
+    ("Funny Cat Jump", "https://assets.testfiles.dev/video/sample-3s.mp4", 3, ["cats", "funny", "animals"]),
+    ("Dog Playing Fetch", "https://assets.testfiles.dev/video/sample-3s.mp4", 3, ["dogs", "funny", "animals"]),
+    ("Skateboard Trick", "https://assets.testfiles.dev/video/sample-3s.mp4", 3, ["skateboard", "sports", "action"]),
+    ("Cooking Pasta", "https://assets.testfiles.dev/video/sample-3s.mp4", 3, ["cooking", "food", "tutorial"]),
+    ("Sunset Beach", "https://assets.testfiles.dev/video/sample-3s.mp4", 3, ["nature", "beach", "sunset"]),
+    ("Dance Challenge", "https://assets.testfiles.dev/video/sample-3s.mp4", 3, ["dance", "music", "trend"]),
+    ("DIY Home Decor", "https://assets.testfiles.dev/video/sample-3s.mp4", 3, ["diy", "home", "craft"]),
+    ("Gym Workout", "https://assets.testfiles.dev/video/sample-3s.mp4", 3, ["fitness", "gym", "workout"]),
+    ("Cute Baby Laugh", "https://assets.testfiles.dev/video/sample-3s.mp4", 3, ["babies", "cute", "funny"]),
+    ("Car Review", "https://assets.testfiles.dev/video/sample-3s.mp4", 3, ["cars", "review", "tech"]),
+    ("Makeup Tutorial", "https://assets.testfiles.dev/video/sample-3s.mp4", 3, ["beauty", "makeup", "tutorial"]),
+    ("Travel Vlog Paris", "https://assets.testfiles.dev/video/sample-3s.mp4", 3, ["travel", "paris", "vlog"]),
+    ("Yoga Morning", "https://assets.testfiles.dev/video/sample-3s.mp4", 3, ["yoga", "fitness", "morning"]),
+    ("Python Coding", "https://assets.testfiles.dev/video/sample-3s.mp4", 3, ["coding", "python", "tech"]),
+    ("Magic Trick", "https://assets.testfiles.dev/video/sample-3s.mp4", 3, ["magic", "entertainment", "trick"]),
+    ("Time Lapse Clouds", "https://assets.testfiles.dev/video/sample-3s.mp4", 3, ["nature", "timelapse", "sky"]),
+    ("Pizza Making", "https://assets.testfiles.dev/video/sample-3s.mp4", 3, ["food", "pizza", "cooking"]),
+    ("Morning Coffee", "https://assets.testfiles.dev/video/sample-3s.mp4", 3, ["coffee", "morning", "lifestyle"]),
+    ("Book Review", "https://assets.testfiles.dev/video/sample-3s.mp4", 3, ["books", "review", "education"]),
+    ("Fitness Motivation", "https://assets.testfiles.dev/video/sample-3s.mp4", 3, ["fitness", "motivation", "gym"]),
+    ("Nature Walk", "https://assets.testfiles.dev/video/sample-3s.mp4", 3, ["nature", "walk", "outdoor"]),
+    ("Art Drawing", "https://assets.testfiles.dev/video/sample-3s.mp4", 3, ["art", "drawing", "creative"]),
+    ("Music Jam", "https://assets.testfiles.dev/video/sample-3s.mp4", 3, ["music", "jam", "guitar"]),
+    ("Science Experiment", "https://assets.testfiles.dev/video/sample-3s.mp4", 3, ["science", "experiment", "education"]),
+    ("Fashion Haul", "https://assets.testfiles.dev/video/sample-3s.mp4", 3, ["fashion", "haul", "shopping"]),
+    ("Travel Tokyo", "https://assets.testfiles.dev/video/sample-3s.mp4", 3, ["travel", "tokyo", "vlog"]),
+    ("Meditation Guide", "https://assets.testfiles.dev/video/sample-3s.mp4", 3, ["meditation", "wellness", "calm"]),
+    ("Bike Ride", "https://assets.testfiles.dev/video/sample-3s.mp4", 3, ["bike", "sports", "outdoor"]),
+    ("Smoothie Recipe", "https://assets.testfiles.dev/video/sample-3s.mp4", 3, ["food", "smoothie", "recipe"]),
+    ("Sunrise Mountain", "https://assets.testfiles.dev/video/sample-3s.mp4", 3, ["nature", "sunrise", "mountain"]),
+    ("Comedy Skit", "https://assets.testfiles.dev/video/sample-3s.mp4", 3, ["comedy", "skit", "funny"]),
+    ("Tech Unboxing", "https://assets.testfiles.dev/video/sample-3s.mp4", 3, ["tech", "unboxing", "review"]),
+    ("Home Workout", "https://assets.testfiles.dev/video/sample-3s.mp4", 3, ["fitness", "home", "workout"]),
+    ("Pet Dog Tricks", "https://assets.testfiles.dev/video/sample-3s.mp4", 3, ["dogs", "tricks", "pets"]),
+    ("Baking Bread", "https://assets.testfiles.dev/video/sample-3s.mp4", 3, ["baking", "bread", "food"]),
+    ("City Night Drive", "https://assets.testfiles.dev/video/sample-3s.mp4", 3, ["cars", "night", "city"]),
+    ("Painting Art", "https://assets.testfiles.dev/video/sample-3s.mp4", 3, ["painting", "art", "creative"]),
+    ("Running Motivation", "https://assets.testfiles.dev/video/sample-3s.mp4", 3, ["running", "fitness", "motivation"]),
+    ("Ocean Waves", "https://assets.testfiles.dev/video/sample-3s.mp4", 3, ["ocean", "waves", "nature"]),
+    ("Quick Clean", "https://assets.testfiles.dev/video/sample-3s.mp4", 3, ["cleaning", "home", "tips"]),
+    ("Morning Stretch", "https://assets.testfiles.dev/video/sample-3s.mp4", 3, ["stretch", "morning", "fitness"]),
+    ("Street Food", "https://assets.testfiles.dev/video/sample-3s.mp4", 3, ["food", "street", "travel"]),
+    ("Magic Card Trick", "https://assets.testfiles.dev/video/sample-3s.mp4", 3, ["magic", "cards", "entertainment"]),
+    ("Mountain Hike", "https://assets.testfiles.dev/video/sample-3s.mp4", 3, ["hiking", "mountain", "nature"]),
+    ("Coffee Art", "https://assets.testfiles.dev/video/sample-3s.mp4", 3, ["coffee", "art", "latte"]),
+    ("Basketball Shot", "https://assets.testfiles.dev/video/sample-3s.mp4", 3, ["basketball", "sports", "action"]),
+    ("Forest Walk", "https://assets.testfiles.dev/video/sample-3s.mp4", 3, ["forest", "walk", "nature"]),
+    ("DJ Mix", "https://assets.testfiles.dev/video/sample-3s.mp4", 3, ["music", "dj", "mix"]),
+    ("Photography Tips", "https://assets.testfiles.dev/video/sample-3s.mp4", 3, ["photography", "tips", "camera"]),
+    ("Sci-Fi Short", "https://assets.testfiles.dev/video/sample-3s.mp4", 3, ["scifi", "short", "film"]),
 ]
 
 
@@ -174,7 +211,7 @@ class FeedDatabase:
             merged_from_ids=json.loads(row["merged_from_json"]),
         )
 
-    def seed_if_empty(self, target_video_count: int = 25) -> None:
+    def seed_if_empty(self, target_video_count: int = 50) -> None:
         if self.database_url:
             self._seed_postgres(target_video_count)
         else:

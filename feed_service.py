@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import uuid
+import random
 from datetime import datetime, timezone
 
 from abr import AbrMetadataSelector
@@ -47,6 +48,9 @@ class ShortVideoFeedService:
 
         # Deterministic sort: highest score first, then video_id ascending for tie-breaking
         scored.sort(key=lambda item: (-item[1], item[0].video_id))
+
+        # Add randomness: shuffle so each feed load shows different videos
+        random.shuffle(scored)
         return scored
 
     def merge_videos(
