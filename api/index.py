@@ -101,7 +101,7 @@ HTML_PAGE = """<!DOCTYPE html>
 </div>
 
 <script>
-const FEED_LIMIT = 4;
+const FEED_LIMIT = 10;
 let currentCursor = null;
 let isLoading = false;
 let allItems = [];
